@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="ku">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بۆ هاوڕێی تاقانەم دینا 🌟</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #e0f2fe, #bae6fd, #7dd3fc);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            direction: rtl;
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 440px;
+            min-height: 480px;
+            position: relative;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 40px 30px;
+            border-radius: 25px;
+            box-shadow: 0 20px 40px rgba(14, 165, 233, 0.25);
+            text-align: center;
+            border: 2px solid #ffffff;
+            backdrop-filter: blur(10px);
+            display: none;
+            position: relative;
+        }
+
+        .card.active {
+            display: block;
+            animation: slidePage 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        @keyframes slidePage {
+            from { opacity: 0; transform: translateX(50px) scale(0.98); }
+            to { opacity: 1; transform: translateX(0) scale(1); }
+        }
+
+        .icon {
+            font-size: 55px;
+            margin-bottom: 15px;
+            display: inline-block;
+            filter: drop-shadow(0 5px 10px rgba(0,0,0,0.1));
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.08); }
+        }
+
+        h1 {
+            color: #0369a1;
+            font-size: 22px;
+            margin-bottom: 20px;
+            font-weight: bold;
+            border-bottom: 2px dotted #bae6fd;
+            padding-bottom: 10px;
+        }
+
+        p {
+            color: #334155;
+            font-size: 17px;
+            line-height: 1.9;
+            margin-bottom: 30px;
+        }
+
+        .btn {
+            background: linear-gradient(45deg, #0284c7, #06b6d4);
+            color: white;
+            border: none;
+            padding: 12px 35px;
+            font-size: 15px;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: 0.3s;
+            box-shadow: 0 5px 15px rgba(2, 132, 199, 0.3);
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(2, 132, 199, 0.5);
+        }
+
+        .page-number {
+            position: absolute;
+            bottom: 15px;
+            right: 25px;
+            font-size: 13px;
+            color: #94a3b8;
+            font-weight: bold;
+        }
+
+        .special-box {
+            background: #f0f9ff;
+            padding: 15px;
+            border-radius: 15px;
+            border-right: 4px solid #0284c7;
+            text-align: right;
+            margin-bottom: 15px;
+            font-size: 15px;
+            color: #0369a1;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        
+        <div class="card active" id="p1">
+            <div class="icon">✉️</div>
+            <h1>بۆ هاوڕێی تاقانەم دینا...</h1>
+            <p>دینا گیان، ڕەنگە مەودای نێوانمان زۆر بێت و شارەکان لێکمان دوور بخەنەوە، بەڵام هیچ دوورییەک ناتوانێت ناوت لە ناو دڵم کەم بکاتەوە. ئەمە پەڕتووکی یادگاری ئێمەیە، لاپەڕە بە لاپەڕە لەگەڵم بە...</p>
+            <button class="btn" onclick="nav(1, 2)">هەڵدانەوەی لاپەڕە ➔</button>
+            <div class="page-number">لاپەڕە ١ لە ١٠</div>
+        </div>
+
+        <div class="card" id="p2">
+            <div class="icon">💭</div>
+            <h1>هەموو ڕۆژێک بیرت دەکەم</h1>
+            <p>کاتێک بیر لە ڕۆژە خۆشەکانمان دەکەمەوە، تێدەگەم کە چەندە بەختەوەر بووم بە هەبوونی هاوڕێیەکی وەک تۆ. ژیان بەبێ قسەکردن و پێکەنینەکانت وەک جاران ڕەنگاوڕەنگ نییە.
+
+                </p>
+            <button class="btn" onclick="nav(2, 3)">لاپەڕەی داهاتوو ➔</button>
+            <div class="page-number">لاپەڕە ٢ لە ١٠</div>
+        </div>
+
+        <div class="card" id="p3">
+            <div class="icon">⏳</div>
+            <h1>کات و مەوداکان</h1>
+            <p>سەیرە کات چەندە خێرا دەڕوات، بەڵام دڵنیابە چەند کات تێپەڕێت و چەند لێم دوور بیت، هاوڕێیەتی تۆ لە ناخما جێگیرتر دەبێت. دووری ناتوانێت هاوڕێیەتی ڕاستەقینە سست بکات.</p>
+            <button class="btn" onclick="nav(3, 4)">لاپەڕەی داهاتوو ➔</button>
+            <div class="page-number">لاپەڕە ٣ لە ١٠</div>
+        </div>
+
+        <div class="card" id="p4">
+            <div class="icon">💎</div>
+            <h1>تۆ گەوهەرێکی دەگمەنیت</h1>
+            <p>مرۆڤ لە ژیانیدا زۆر کەس دەبینێت، بەڵام تەنها چەند کەسێکی کەم هەن کە مانا بە ژیان دەبەخشن. تۆ بۆ من ئەو کەسە دەگمەنەیت کە هەمیشە وەک هێمنییەک لە ژیانمدا بوویت.</p>
+            <button class="btn" onclick="nav(4, 5)">لاپەڕەی داهاتوو ➔</button>
+            <div class="page-number">لاپەڕە ٤ لە ١٠</div>
+        </div>
+
+        <div class="card" id="p5">
+            <div class="icon">🌸</div>
+            <h1>نموونەی باشی و جوانی</h1>
+            <p>هەمیشە بە دڵپاکیت، بە قسە شیرینەکانت و بەو وزە ئەرێنییەی کە هەتە، واتکردووە هەموان خۆشیان بوێیت. دینا گیان، دڵی تۆ هێندە سپییە کە شایەنی جوانترینەکانیت لەم دنیا کاتییەدا.</p>
+            <button class="btn" onclick="nav(5, 6)">لاپەڕەی داهاتوو ➔</button>
+            <div class="page-number">لاپەڕە ٥ لە ١٠</div>
+        </div>
+
+        <div class="card" id="p6">
+            <div class="icon">🤝</div>
+            <h1>پەیمانی هاوڕێیەتی</h1>
+            <p>ویستم لێرەوە پێت بڵێم، لە هەر کاتێک و لە ژێر هەر بارودۆخێکدا بیت، ئەگەر دڵت تەنگ بوو یان پێویستت بە کەسێک بوو گوێت لێ بگرێت، من لێرەم. هەمیشە وەک شاخ لە پشتت دەبم.</p>
+            <button class="btn" onclick="nav(6, 7)">لاپەڕەی داهاتوو ➔</button>
+            <div class="page-number">لاپەڕە ٦ لە ١٠</div>
+        </div>
+
+        <div class="card" id="p7">
+            <div class="icon">🔮</div>
+            <h1>یادگارییەکانمان بە زیندوویی دەمێننەوە</h1>
+            <p>هەر کاتێک سەیری وێنەکانمان یان نامە کۆنەکانمان دەکەمەوە، زەردەخەنە دێتە سەر لێوم. ئەو کاتانە گرانبەهاترین بەشی ژیانی منن و هیوادارم زۆر زوو یادگاری نوێ پێکەوە دروست بکەینەوە.</p>
+            <button class="btn" onclick="nav(7, 8)">لاپەڕەی داهاتوو ➔</button>
+            <div class="page-number">لاپەڕە ٧ لە ١٠</div>
+        </div>
+
+        <div class="card" id="p8">
+            <div class="icon">✨</div>
+            <h1>دوعای من بۆ تۆ</h1>
+            <div class="special-box">💫 خوای گەورە هەمیشە لێت ڕازی بێت و دڵت پڕ بکات لە ئارامی.</div>
+            <div class="special-box">🌿 هیوادارم لە خوێندن و ژیانتدا بگەی بەو شوێنەی کە هەمیشە خەونت پێوە بینیوە چونکە تۆ شایەنیت.</div>
+            <button class="btn" onclick="nav(8, 9)">لاپەڕەی داهاتوو ➔</button>
+            <div class="page-number">لاپەڕە ٨ لە ١٠</div>
+        </div>
+
+        <div class="card" id="p9">
+            <div class="icon">🕊️🌎</div>
+            <h1>چاوەڕێی دیدارم...</h1>
+            <p>هەرچەندە دوورین، بەڵام هیوادارم زۆر زوو ئەو ڕۆژە بێت کە مەوداکان نامێنن و دووبارە پێکەوە دابنیشین و بۆ چەندین کاتژمێر قسە بکەین بەبێ ئەوەی ماندوو ببین.</p>
+            <button class="btn" onclick="nav(9, 10)">کۆتا لاپەڕە ➔</button>
+            <div class="page-number">لاپەڕە ٩ لە ١٠</div>
+        </div>
+
+        <div class="card" id="p10">
+            <div class="icon">💖👑</div>
+            <h1>خۆشم دەوێیت دینا گیان</h1>
+            <p>لێرەدا پەڕتووکی نامەکەم کۆتایی دێت، بەڵام خۆشەویستی و ڕێزم بۆ تۆ هەمیشەییە. هیوادارم بەم دیارییە بچووکە کەمێک دڵی تۆم خۆش کردبێت. هەمیشە بە گەشی بمێنیتەوە هاوڕێ تاقانەکەم.</p>
+            <button class="btn" onclick="restart()">دووبارە خوێندنەوە 🔄</button>
+            <div class="page-number">لاپەڕە ١٠ لە ١٠</div>
+        </div>
+
+    </div>
+
+    <script>
+        function nav(current, next) {
+            document.getElementById('p' + current).classList.remove('active');
+            document.getElementById('p' + next).classList.add('active');
+        }
+
+        function restart() {
+            document.getElementById('p10').classList.remove('active');
+            document.getElementById('p1').classList.add('active');
+        }
+    </script>
+
+</body>
+</html>
